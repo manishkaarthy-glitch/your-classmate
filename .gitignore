@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.deepeval/
+.vercel/
+.pnp/
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+
+# Environment & Secrets (NEVER commit API keys or admin passcodes!)
+.env
+.env.local
+.env.*.local
+whatsapp-automation/.env
+
+# Local runtime data (keep textbook & PYQ RAG chunks!)
+whatsapp-automation/data/
+data/conversations.json
+data/daily-usage.json
+data/response-feedback.jsonl
+data/traces.jsonl
+data/rsvps.json
+data/feedback.json
+data/videos.json
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

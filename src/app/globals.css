@@ -1,0 +1,181 @@
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* True Pitch-Black OLED Theme with subtle cosmic neon rim glows */
+body {
+  background-color: #000000;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 50% 35% at 15% 5%, rgba(99, 102, 241, 0.12), transparent 65%),
+    radial-gradient(ellipse 45% 32% at 85% 12%, rgba(6, 182, 212, 0.1), transparent 60%),
+    radial-gradient(ellipse 45% 30% at 50% 96%, rgba(168, 85, 247, 0.08), transparent 65%);
+  background-attachment: fixed;
+}
+
+html:not(.dark) body {
+  @apply bg-slate-50 text-slate-900;
+  background-image: none;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+/* Signature 3D Extruded Formula Effects */
+.formula-stage-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.formula-3d-text {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.formula-3d-cyan {
+  color: #f0fdff;
+  text-shadow:
+    0 1px 0 #7dd3fc,
+    0 2px 0 #38bdf8,
+    0 3px 0 #0284c7,
+    0 4px 0 #0369a1,
+    0 5px 0 #075985,
+    0 7px 18px rgba(34, 211, 238, 0.85),
+    0 0 32px rgba(34, 211, 238, 0.75);
+}
+
+.formula-3d-violet {
+  color: #f5f3ff;
+  text-shadow:
+    0 1px 0 #c4b5fd,
+    0 2px 0 #a78bfa,
+    0 3px 0 #7c3aed,
+    0 4px 0 #6d28d9,
+    0 5px 0 #5b21b6,
+    0 7px 18px rgba(167, 139, 250, 0.85),
+    0 0 32px rgba(139, 92, 246, 0.75);
+}
+
+.formula-3d-amber {
+  color: #fffbeb;
+  text-shadow:
+    0 1px 0 #fde68a,
+    0 2px 0 #fbbf24,
+    0 3px 0 #d97706,
+    0 4px 0 #b45309,
+    0 5px 0 #92400e,
+    0 7px 18px rgba(251, 191, 36, 0.85),
+    0 0 32px rgba(245, 158, 11, 0.75);
+}
+
+.formula-3d-emerald {
+  color: #ecfdf5;
+  text-shadow:
+    0 1px 0 #6ee7b7,
+    0 2px 0 #34d399,
+    0 3px 0 #059669,
+    0 4px 0 #047857,
+    0 5px 0 #065f46,
+    0 7px 18px rgba(52, 211, 153, 0.85),
+    0 0 32px rgba(16, 185, 129, 0.75);
+}
+
+@keyframes formulaFloat {
+  0%, 100% {
+    transform: translateY(0px) translateZ(18px) rotateX(6deg) rotateY(-8deg);
+  }
+  50% {
+    transform: translateY(-7px) translateZ(38px) rotateX(-5deg) rotateY(8deg);
+  }
+}
+
+@keyframes formulaPopOut {
+  0% {
+    transform: scale(0.92) translateZ(20px) rotateX(10deg) rotateY(-12deg);
+  }
+  55% {
+    transform: scale(1.18) translateZ(110px) rotateX(-5deg) rotateY(6deg);
+  }
+  100% {
+    transform: scale(1.1) translateZ(85px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes atomSpin1 {
+  from { transform: rotateZ(22deg) rotateX(68deg) rotate(0deg); }
+  to { transform: rotateZ(22deg) rotateX(68deg) rotate(360deg); }
+}
+
+@keyframes atomSpin2 {
+  from { transform: rotateZ(-38deg) rotateX(68deg) rotate(0deg); }
+  to { transform: rotateZ(-38deg) rotateX(68deg) rotate(360deg); }
+}
+
+@keyframes atomSpin3 {
+  from { transform: rotateZ(82deg) rotateX(66deg) rotate(0deg); }
+  to { transform: rotateZ(82deg) rotateX(66deg) rotate(360deg); }
+}
+
+.animate-formula-float {
+  animation: formulaFloat 4.8s ease-in-out infinite;
+}
+
+.animate-formula-pop {
+  animation: formulaPopOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.atom-orbit-1 { animation: atomSpin1 6.5s linear infinite; }
+.atom-orbit-2 { animation: atomSpin2 9s linear infinite reverse; }
+.atom-orbit-3 { animation: atomSpin3 11s linear infinite; }
+
+/* Pitch-black obsidian 3D cards with crisp metallic rim & depth shadow */
+.glass-card {
+  @apply rounded-2xl border border-zinc-800/90 bg-[#09090d]/95 backdrop-blur-md;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.85),
+    0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+.btn-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 5px 0 rgba(15, 23, 42, 0.9),
+    0 10px 24px rgba(0, 0, 0, 0.75);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 0 rgba(15, 23, 42, 0.9);
+}
+
+.bar-3d {
+  box-shadow:
+    inset 2px 0 4px rgba(255, 255, 255, 0.35),
+    inset -3px 0 6px rgba(0, 0, 0, 0.45),
+    0 8px 18px rgba(0, 0, 0, 0.75);
+}
+
+html:not(.dark) .glass-card {
+  @apply border-slate-200 bg-white/95 shadow-sm;
+}

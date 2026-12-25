@@ -1,0 +1,10 @@
+{
+  "name": "Your ClassMate — Class 11 Physics",
+  "short_name": "Your ClassMate",
+  "description": "Free Tamil Nadu State Board Class 11 Physics AI Tutor with 3D formulas, Marks-Recipe numericals, 6-year PYQs, YouTube lessons, and Voice RAG.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070913",
+  "theme_color": "#0b0e1e",
+  "orientation": "portrait"
+}
