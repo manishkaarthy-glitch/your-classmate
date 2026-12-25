@@ -7,6 +7,7 @@ import {
   FileText,
   Flame,
   Home,
+  MessageCircle,
   Mic,
   Moon,
   PlaySquare,
@@ -17,9 +18,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useEffect, useState } from 'react';
 import { SITE_CONFIG } from '@/config/site';
+import { buildWhatsAppDoubtLink } from '@/lib/whatsapp';
 import { useTutor } from './TutorContext';
 import { TutorDrawer } from './TutorDrawer';
 import { FeedbackModal } from './FeedbackModal';
+import { PwaInstallButton } from './PwaInstallButton';
 
 // Strictly NO link to /admin anywhere in the student UI!
 const NAV_ITEMS = [
@@ -126,6 +129,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Mic className="h-4 w-4" />
             Ask AI + Voice Tutor
           </button>
+          <a
+            href={buildWhatsAppDoubtLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-extrabold text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] transition hover:bg-emerald-500"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Join WhatsApp Doubt Group
+          </a>
+          <PwaInstallButton fullWidth />
           <div className="flex justify-center">
             <FeedbackModal />
           </div>
@@ -146,7 +159,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/30">
+            <a
+              href={buildWhatsAppDoubtLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Join WhatsApp Group for free doubt solving"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-xs font-extrabold text-white shadow-[0_0_16px_rgba(16,185,129,0.4)] transition hover:bg-emerald-500"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Join WhatsApp Doubt Group</span>
+              <span className="md:hidden">Doubt Group</span>
+            </a>
+            <PwaInstallButton />
+            <span className="hidden items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/30 sm:inline-flex">
               <Flame className="h-3.5 w-3.5 text-amber-400" />
               {streak}d
             </span>

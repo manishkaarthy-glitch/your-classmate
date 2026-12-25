@@ -1,10 +1,53 @@
 {
+  "id": "/",
   "name": "Your ClassMate — Class 11 Physics",
   "short_name": "Your ClassMate",
-  "description": "Free Tamil Nadu State Board Class 11 Physics AI Tutor with 3D formulas, Marks-Recipe numericals, 6-year PYQs, YouTube lessons, and Voice RAG.",
+  "description": "Free Tamil Nadu State Board Class 11 Physics AI Tutor with 3D formulas, Marks-Recipe numericals, 6-year PYQs, YouTube lessons, WhatsApp Doubt Group, and Voice RAG.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#070913",
-  "theme_color": "#0b0e1e",
-  "orientation": "portrait"
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "24h Revision Pack",
+      "short_name": "Revision",
+      "url": "/revision",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Live Google Meet Sessions",
+      "short_name": "Live Meet",
+      "url": "/sessions",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
 }
